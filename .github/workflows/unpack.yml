@@ -1,0 +1,25 @@
+name: Publish plugin files
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack plugin into repository root
+        run: |
+          unzip -o witch-paintbox-local-0.2.0-local.4-no-keys.zip -d /tmp/unpack
+          cp -a /tmp/unpack/witch-paintbox-local/. ./
+          cp README.local.md README.md
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish installable plugin files (0.2.0-local.4, no keys)"
+          git push
