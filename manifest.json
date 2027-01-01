@@ -1,0 +1,11 @@
+{
+  "display_name": "魔女画匣 · 本地绘卷",
+  "author": "Elainadesne（本地绘卷改造）",
+  "version": "0.2.0-local.4",
+  "js": "dist/index.js",
+  "css": "style.css",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "homePage": "https://github.com/Elainadesne/witch-paintbox"
+}

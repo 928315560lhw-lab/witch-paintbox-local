@@ -1,0 +1,13 @@
+{
+  "name": "witch-paintbox-local",
+  "version": "0.2.0-local.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node tests/local-comfy.test.mjs && node tests/local-seed.test.mjs && node tests/local-mobile-seed.test.mjs && node --experimental-vm-modules tests/image-workflow.test.mjs && node tests/openai-image-26.test.mjs && node tests/illustration-selection.test.mjs && node tests/model-api-formats.test.mjs && node tests/precise-reference.test.mjs && node tests/host-settings-storage.test.mjs && node tests/gallery-edit-and-frameless.test.mjs && node tests/nai-comic-coords.test.mjs && node tests/tag-lookup.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}
