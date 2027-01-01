@@ -16,13 +16,15 @@ jobs:
         run: |
           set -x
           unzip -o witch-paintbox-local-0.2.0-local.4-no-keys.zip -d /tmp/unpack || true
-          test -f /tmp/unpack/witch-paintbox-local/manifest.json
-          cp -a /tmp/unpack/witch-paintbox-local/. ./
+          SRC=/tmp/unpack/witch-paintbox-local
+          test -f "$SRC/manifest.json"
+          for item in manifest.json style.css package.json README.local.md README.md INSTALL-OFFLINE.md install-to-sillytavern.ps1 tsconfig.json dist pet src scripts tests; do
+            if [ -e "$SRC/$item" ]; then rm -rf "./$item"; cp -r "$SRC/$item" "./$item"; fi
+          done
           cp README.local.md README.md
           rm -rf .github
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git status --short | head -20
           git commit -m "Publish installable plugin files (0.2.0-local.4, no keys)"
           git push
